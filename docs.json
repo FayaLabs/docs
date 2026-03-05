@@ -23,7 +23,10 @@
           {
             "group": "Features",
             "pages": [
+              "ai-chat",
+              "design-mode",
               "templates",
+              "publishing",
               "custom-domains"
             ]
           }
@@ -33,9 +36,37 @@
         "tab": "Integrations",
         "groups": [
           {
-            "group": "Backend",
+            "group": "Database",
             "pages": [
               "integrations/supabase"
+            ]
+          },
+          {
+            "group": "Payments",
+            "pages": [
+              "integrations/stripe",
+              "integrations/stone"
+            ]
+          },
+          {
+            "group": "AI",
+            "pages": [
+              "integrations/openai",
+              "integrations/anthropic",
+              "integrations/crewai",
+              "integrations/elevenlabs"
+            ]
+          },
+          {
+            "group": "Messaging",
+            "pages": [
+              "integrations/twilio"
+            ]
+          },
+          {
+            "group": "E-commerce",
+            "pages": [
+              "integrations/nuvemshop"
             ]
           }
         ]

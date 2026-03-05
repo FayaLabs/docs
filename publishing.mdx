@@ -1,0 +1,67 @@
+---
+title: "How to Publish"
+description: "Go live in one click — deploy your app and share it with the world."
+---
+
+## Publishing your app
+
+When your app is ready, publishing takes one click. No build scripts, no CI/CD, no server configuration.
+
+<Steps>
+  <Step title="Click Publish">
+    In your fayz project, click the **Publish** button in the top right corner.
+  </Step>
+  <Step title="Your app goes live">
+    fayz builds and deploys your app instantly. You get a live URL at `yourproject.fayz.app`.
+  </Step>
+  <Step title="Share it">
+    Copy the link and share it with your client, team, or users. That's it.
+  </Step>
+</Steps>
+
+## What happens when you publish
+
+Behind the scenes, fayz:
+
+1. **Builds** your React app for production (optimized, minified, tree-shaken)
+2. **Deploys** it to fayz Cloud with global CDN and SSL
+3. **Provisions** your Supabase backend (database, auth, storage)
+4. **Assigns** a URL at `yourproject.fayz.app`
+
+The whole process takes seconds.
+
+## Updating your app
+
+Every time you publish, your live app updates instantly. There's no "staging" or "production" — your latest publish is always live.
+
+To update:
+1. Make changes in the fayz editor (chat with AI, edit code, update design)
+2. Click **Publish** again
+3. Your live app reflects the changes immediately
+
+## Custom domains
+
+Want to use your own domain instead of `*.fayz.app`? See [Custom Domains](/custom-domains) for the full setup guide.
+
+## Who can see my app?
+
+| State | Visibility |
+|-------|-----------|
+| **Before publishing** | Only you (in the editor preview) |
+| **After publishing** | Anyone with the URL |
+
+There's no access control on published apps yet — if someone has the link, they can see your app. User authentication within your app (login/sign-up) works independently of this.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My app shows an error after publishing">
+    Check the editor preview first. If it works there but not in production, it's likely an environment variable issue. Make sure all required API keys are set in your project settings.
+  </Accordion>
+  <Accordion title="Changes aren't showing up">
+    Click **Publish** again. fayz doesn't auto-publish — you need to explicitly publish each time you want to update.
+  </Accordion>
+  <Accordion title="My custom domain isn't working">
+    DNS changes can take up to 48 hours to propagate. Check that your CNAME record points to `cname.fayz.ai`. See [Custom Domains](/custom-domains) for details.
+  </Accordion>
+</AccordionGroup>

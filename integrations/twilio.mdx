@@ -1,0 +1,70 @@
+---
+title: "Twilio"
+description: "SMS, WhatsApp, voice, and email communication APIs."
+---
+
+## Overview
+
+[Twilio](https://twilio.com) is a communication platform for sending SMS, WhatsApp messages, making voice calls, and sending emails programmatically. Connect Twilio to your fayz app to add communication features with a simple prompt.
+
+## What you can build
+
+<CardGroup cols={2}>
+  <Card title="SMS notifications" icon="message-sms">
+    Booking confirmations, order updates, reminders, and alerts.
+  </Card>
+  <Card title="Phone verification" icon="phone">
+    OTP-based phone number verification for sign-up flows.
+  </Card>
+  <Card title="WhatsApp" icon="comment-dots">
+    Rich notifications with images, buttons, and templates.
+  </Card>
+  <Card title="Voice" icon="phone-volume">
+    Click-to-call, IVR menus, and call routing for support.
+  </Card>
+</CardGroup>
+
+## How it works
+
+```
+┌─────────────────────────┐
+│      fayz App (React)   │
+│   Triggers (form, event)│
+└───────────┬─────────────┘
+            │
+            ▼
+┌─────────────────────────┐
+│   Supabase Edge Function│
+│   Twilio SDK server-side│
+└───────────┬─────────────┘
+            │
+            ▼
+┌─────────────────────────┐
+│      Twilio API         │
+│  SMS / WhatsApp / Voice │
+└─────────────────────────┘
+```
+
+All Twilio calls are made from Supabase Edge Functions. Your credentials stay server-side.
+
+## Example prompts
+
+- **"Send an SMS confirmation when a booking is created"**
+- **"Add phone number verification to sign-up"**
+- **"Notify the admin via WhatsApp when a new order comes in"**
+- **"Send a reminder SMS 24 hours before each appointment"**
+
+## Setup
+
+<Steps>
+  <Step title="Connect Twilio">
+    In your fayz project, go to **Integrations** and select Twilio.
+  </Step>
+  <Step title="Add your credentials">
+    Paste your **Account SID**, **Auth Token**, and phone number from the [Twilio Console](https://console.twilio.com).
+  </Step>
+</Steps>
+
+<Info>
+  Twilio is coming soon to fayz. [Join the waitlist](https://fayz.ai) to get notified when it launches.
+</Info>

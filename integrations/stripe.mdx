@@ -1,0 +1,73 @@
+---
+title: "Stripe"
+description: "Set up payments, subscriptions, and billing for your app."
+---
+
+## Overview
+
+[Stripe](https://stripe.com) is the world's most popular payment platform. When you connect Stripe to your fayz app, you can accept payments, manage subscriptions, and handle billing — all generated from a simple prompt.
+
+## What you can build
+
+<CardGroup cols={2}>
+  <Card title="One-time payments" icon="credit-card">
+    Checkout flows for products, services, or bookings.
+  </Card>
+  <Card title="Subscriptions" icon="arrows-rotate">
+    Recurring billing with plan selection, upgrades, and cancellation.
+  </Card>
+  <Card title="Customer portal" icon="user-gear">
+    Self-service portal for managing payment methods and invoices.
+  </Card>
+  <Card title="Webhooks" icon="webhook">
+    React to payment events — charges, refunds, subscription changes.
+  </Card>
+</CardGroup>
+
+## How it works
+
+```
+┌─────────────────────────┐
+│      fayz App (React)   │
+│   Pricing page, CTAs    │
+└───────────┬─────────────┘
+            │ Create checkout session
+            ▼
+┌─────────────────────────┐
+│   Supabase Edge Function│
+│   Stripe SDK server-side│
+└───────────┬─────────────┘
+            │
+     ┌──────┴──────┐
+     ▼             ▼
+┌─────────┐  ┌──────────┐
+│ Stripe  │  │ Supabase │
+│ Checkout│  │ DB sync  │
+└─────────┘  └──────────┘
+```
+
+Payments are processed server-side through Supabase Edge Functions. Your Stripe secret key never touches the frontend.
+
+## Example prompts
+
+- **"Add a pricing page with Free, Pro at $29/mo, and Enterprise at $99/mo"**
+- **"Let users pay for bookings with a credit card at checkout"**
+- **"Add a subscription system with a 14-day free trial"**
+
+## Setup
+
+<Steps>
+  <Step title="Connect Stripe">
+    In your fayz project, go to **Integrations** and select Stripe.
+  </Step>
+  <Step title="Add your API keys">
+    Paste your **Publishable key** and **Secret key** from the [Stripe Dashboard](https://dashboard.stripe.com/apikeys). Use test keys during development.
+  </Step>
+  <Step title="Configure webhooks">
+    fayz provides a webhook endpoint URL. Add it in Stripe under **Developers > Webhooks**.
+  </Step>
+</Steps>
+
+<Info>
+  Stripe is coming soon to fayz. [Join the waitlist](https://fayz.ai) to get notified when it launches.
+</Info>
