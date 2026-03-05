@@ -1,0 +1,45 @@
+---
+title: "Custom Domains"
+description: "Publish your fayz app to your own domain."
+---
+
+## Default hosting
+
+Every fayz app is automatically hosted at a `*.fayz.app` subdomain when you publish. No setup required — just click **Publish** and your app is live.
+
+## Connecting a custom domain
+
+To use your own domain (e.g., `app.yourbusiness.com`):
+
+<Steps>
+  <Step title="Open project settings">
+    In your fayz project, go to **Settings** and find the **Domain** section.
+  </Step>
+  <Step title="Enter your domain">
+    Type the domain you want to use (e.g., `app.yourbusiness.com`).
+  </Step>
+  <Step title="Update your DNS">
+    Add a CNAME record pointing your domain to the provided fayz target:
+
+    | Type | Name | Value |
+    |------|------|-------|
+    | CNAME | `app` | `cname.fayz.ai` |
+
+    If you're using a root domain (`yourbusiness.com`), use an ALIAS or ANAME record if your DNS provider supports it.
+  </Step>
+  <Step title="Verify and publish">
+    fayz will verify your DNS configuration. Once verified, SSL is automatically provisioned and your app is live on your domain.
+  </Step>
+</Steps>
+
+## SSL certificates
+
+SSL certificates are automatically provisioned and renewed for all custom domains. Your app is always served over HTTPS.
+
+## DNS propagation
+
+DNS changes can take up to 48 hours to propagate, though most providers update within minutes. If verification fails, wait a few minutes and try again.
+
+## Multiple domains
+
+Each fayz project supports one custom domain. Your `*.fayz.app` subdomain remains active as a fallback even after connecting a custom domain.

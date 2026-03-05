@@ -1,0 +1,123 @@
+---
+title: "Supabase Integration"
+description: "Every fayz app is powered by Supabase — database, auth, storage, and edge functions out of the box."
+---
+
+## Overview
+
+fayz uses [Supabase](https://supabase.com) as the default backend for every project. When you create a fayz app, you automatically get a full backend stack — no configuration required.
+
+This means every app you build has:
+
+- **PostgreSQL database** with auto-generated schemas
+- **Authentication** (email/password, magic link, OAuth providers)
+- **Row Level Security (RLS)** policies for data protection
+- **File storage** for uploads and media
+- **Edge Functions** for server-side logic
+
+## Architecture
+
+```
+┌─────────────────────────────────┐
+│          fayz App (React)       │
+│    Generated frontend + UI      │
+└──────────────┬──────────────────┘
+               │
+               ▼
+┌─────────────────────────────────┐
+│      Supabase Client SDK        │
+│  Auto-configured per project    │
+└──────────────┬──────────────────┘
+               │
+     ┌─────────┼─────────┐
+     ▼         ▼         ▼
+┌─────────┐ ┌──────┐ ┌─────────┐
+│ Postgres│ │ Auth │ │ Storage │
+│   DB    │ │      │ │         │
+└─────────┘ └──────┘ └─────────┘
+```
+
+Every fayz project connects to Supabase through the auto-configured client SDK. The AI generates the correct database schema, RLS policies, and auth flows based on what your app needs.
+
+## What gets generated
+
+When fayz builds your app, it automatically creates the Supabase resources your app needs:
+
+### Database tables
+
+Based on your app's requirements, fayz generates PostgreSQL tables with proper types, constraints, and relationships. For example, a booking app might get:
+
+- `users` — profiles linked to Supabase Auth
+- `bookings` — appointments with foreign keys to users
+- `services` — available services with pricing
+
+### Row Level Security
+
+Every table gets RLS policies so data is protected by default:
+
+- Users can only read/write their own data
+- Admin roles get broader access where needed
+- Public data is read-only for unauthenticated users
+
+### Authentication flows
+
+fayz generates complete auth flows using Supabase Auth:
+
+- Sign up and login pages
+- Password reset flow
+- Session management
+- Protected routes that redirect unauthenticated users
+
+### File storage
+
+When your app needs file uploads (profile photos, documents, etc.), fayz configures Supabase Storage buckets with appropriate access policies.
+
+## Bring Your Own Supabase (BYOS)
+
+For advanced users who want to use their own Supabase project:
+
+<Steps>
+  <Step title="Create a Supabase project">
+    Go to [supabase.com](https://supabase.com) and create a new project.
+  </Step>
+  <Step title="Get your credentials">
+    From your Supabase dashboard, copy:
+    - **Project URL** (`https://xxx.supabase.co`)
+    - **Anon key** (safe for frontend use)
+    - **Service role key** (for admin operations — keep this secret)
+  </Step>
+  <Step title="Connect to fayz">
+    In your fayz project settings, enter your Supabase credentials. fayz will use your project instead of provisioning a new one.
+  </Step>
+</Steps>
+
+BYOS is useful when you:
+
+- Need to manage your own database directly
+- Want to use Supabase features not yet supported in fayz
+- Are migrating an existing Supabase project to a fayz frontend
+
+## Why Supabase?
+
+We chose Supabase as the default backend because:
+
+| Benefit | Details |
+|---------|---------|
+| **Open source** | Built on PostgreSQL — no vendor lock-in |
+| **Real-time** | Built-in real-time subscriptions for live data |
+| **Auth included** | Complete authentication system with multiple providers |
+| **Scales** | From hobby projects to production workloads |
+| **Developer-friendly** | SQL access, REST and GraphQL APIs, client libraries |
+
+## Supported Supabase features
+
+| Feature | Status |
+|---------|--------|
+| PostgreSQL database | Supported |
+| Row Level Security | Supported |
+| Auth (email, OAuth) | Supported |
+| Storage | Supported |
+| Edge Functions | Supported |
+| Real-time subscriptions | Supported |
+| Database webhooks | Coming soon |
+| Supabase Vectors | Coming soon |
